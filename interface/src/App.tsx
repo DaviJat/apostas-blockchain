@@ -90,8 +90,7 @@ function App() {
   useEffect(() => {
     const carregarContas = async () => {
       try {
-        const contas = await getContas();
-        // Opcional: Você pode armazenar as contas se quiser exibi-las
+        await getContas();
       } catch (error) {
         console.error("Erro ao carregar contas:", error);
       }
