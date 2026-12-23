@@ -1,5 +1,7 @@
 # Apostas em Blockchain
 
+**Português** | [English](README.en.md)
+
 Plataforma descentralizada de apostas em cara ou coroa. Um contrato inteligente em Solidity registra os eventos e as apostas e distribui os prêmios, sem um servidor central.
 
 Projeto do Problema 3 da disciplina TEC 502 (MI - Concorrência e Conectividade), da Universidade Estadual de Feira de Santana (UEFS), desenvolvido em 2024 por Davi Jatobá Galdino e Gabriel Sena Barbosa.
