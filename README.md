@@ -1,40 +1,42 @@
-# Apostas em Blockchain
+# Blockchain Betting
 
-Plataforma descentralizada de apostas em cara ou coroa. Um contrato inteligente em Solidity registra os eventos e as apostas e distribui os prêmios, sem um servidor central.
+**English** | [Português](README.pt-BR.md)
 
-Projeto do Problema 3 da disciplina TEC 502 (MI - Concorrência e Conectividade), da Universidade Estadual de Feira de Santana (UEFS), desenvolvido em 2024 por Davi Jatobá Galdino e Gabriel Sena Barbosa.
+Decentralized heads-or-tails betting platform. A Solidity smart contract records events and bets and distributes the prizes, without a central server.
 
-O projeto é acadêmico e usa apenas uma blockchain local, com moedas de teste.
+University project for the Concurrency and Connectivity course (TEC 502) at the State University of Feira de Santana (UEFS), Brazil, developed in 2024 by Davi Jatobá Galdino and Gabriel Sena Barbosa.
 
-## Como funciona
+This is an academic project. It runs only on a local blockchain, with test coins.
 
-1. Uma conta cria um evento.
-2. Outras contas apostam ETH em cara ou coroa. O criador não pode apostar no próprio evento.
-3. O criador define o resultado e encerra o evento.
-4. O contrato envia 10% do total ao criador e divide o restante entre os vencedores, em proporção ao valor de cada aposta.
+## How it works
 
-Por exemplo, com 2 ETH em cara, 3 ETH em coroa e resultado cara, quem apostou em cara recebe 4,5 ETH, e o criador recebe 0,5 ETH.
+1. An account creates an event.
+2. Other accounts bet ETH on heads or tails. The creator cannot bet on their own event.
+3. The creator sets the result and closes the event.
+4. The contract sends 10% of the total to the creator and splits the rest among the winners, in proportion to each bet.
 
-## Tecnologias
+For example, with 2 ETH on heads, 3 ETH on tails and heads as the result, those who bet on heads receive 4.5 ETH and the creator receives 0.5 ETH.
 
-Solidity, Truffle, Ganache, Web3.js, React, TypeScript, Vite e Material UI.
+## Tech stack
 
-## Como executar
+Solidity, Truffle, Ganache, Web3.js, React, TypeScript, Vite and Material UI.
 
-Requer Node.js, [Truffle](https://archive.trufflesuite.com/docs/truffle/) e [Ganache](https://archive.trufflesuite.com/docs/ganache/).
+## How to run
 
-1. Inicie o Ganache em `127.0.0.1:7545`, a porta padrão da versão com interface gráfica.
+Requires Node.js, [Truffle](https://archive.trufflesuite.com/docs/truffle/) and [Ganache](https://archive.trufflesuite.com/docs/ganache/).
 
-2. Na raiz do projeto, instale as dependências e publique o contrato:
+1. Start Ganache on `127.0.0.1:7545`, the default port of its desktop version.
+
+2. In the project root, install the dependencies and deploy the contract:
 
    ```bash
    npm install
    truffle migrate --reset
    ```
 
-3. Copie o `contract address` mostrado pelo Truffle para a constante `ContractAddress`, em `interface/src/web3/web3.ts`.
+3. Copy the `contract address` shown by Truffle to the `ContractAddress` constant in `interface/src/web3/web3.ts`.
 
-4. Inicie a interface:
+4. Start the interface:
 
    ```bash
    cd interface
@@ -42,28 +44,28 @@ Requer Node.js, [Truffle](https://archive.trufflesuite.com/docs/truffle/) e [Gan
    npm run dev
    ```
 
-5. Abra o endereço mostrado pelo Vite, normalmente `http://localhost:5173`. A interface usa as contas do Ganache, sem carteira digital.
+5. Open the address shown by Vite, usually `http://localhost:5173`. The interface uses the Ganache accounts, without a digital wallet.
 
-## Funções do contrato
+## Contract functions
 
-| Função | O que faz |
+| Function | Description |
 | --- | --- |
-| `criarEvento` | Cria um evento |
-| `mostrarEventos` | Lista os eventos e os totais apostados |
-| `apostar` | Registra uma aposta em cara (`1`) ou coroa (`2`) |
-| `definirResultado` | Encerra o evento e distribui os prêmios |
-| `getApostas` | Lista as apostas de um evento |
+| `criarEvento` | Creates an event |
+| `mostrarEventos` | Lists the events and the total amounts bet |
+| `apostar` | Places a bet on heads (`1`) or tails (`2`) |
+| `definirResultado` | Closes the event and distributes the prizes |
+| `getApostas` | Lists the bets of an event |
 
-## Estrutura
+## Project structure
 
 ```text
 .
-├── contracts/        # Contrato inteligente
-├── migrations/       # Publicação do contrato
-├── build/            # Contrato compilado, usado pela interface
-├── interface/        # Aplicação React
-├── docs/             # Relatório do projeto
+├── contracts/        # Smart contract
+├── migrations/       # Contract deployment
+├── build/            # Compiled contract, used by the interface
+├── interface/        # React application
+├── docs/             # Project report
 └── truffle-config.js
 ```
 
-O [relatório completo](docs/relatorio.md) apresenta a fundamentação teórica, os testes e os resultados.
+The [full report](docs/relatorio.md), in Portuguese, presents the theoretical background, the tests and the results.
